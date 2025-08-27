@@ -45,12 +45,25 @@
 #screen {
     border-width: 5px;
     width: 90%;
-    height: 85px;
+    height: 80px;
+    padding: 0;
+}
+
+#screenText {
+    font: 32px "Arial", sans-serif;
+    color: rgb(95, 95, 95);
+    text-align: right;
+    margin: 12px 20px 0 0;
 }
 
 .buttons {
     margin: 30px 20px;
     height: 350px;
+}
+
+.button:hover, .button:active {
+    background-color: rgb(211, 211, 211);
+    cursor: pointer;
 }
 
 .button {
