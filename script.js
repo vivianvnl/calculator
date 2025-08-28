@@ -77,47 +77,35 @@ buttons.forEach(function(btn) {
             });
 
             if (operatorClickCount === 2) {
-                
-                if (operationArray[2] === "") {
-                    //fix multiple operators being clicked
-                    //NaN rn with pop and slice
-                    let popped = operationArray.pop();
-                    operatorClickCount = 1;
+                operatorClickCount = 1;
+                if (operationArray.includes("")) {
                     if (btn.id === "add") {
-                        if (operationArray[1] !== "+") {
                             let currentOperation = screenText.textContent;
-                            let newOperation = currentOperation.slice(0, -1);
+                            let newOperation = currentOperation.slice(0, -3);
                             screenText.textContent = newOperation;
                             operationArray[1] = "+";
-                            console.log(operationArray)
-                        }
+                            console.log(operationArray);
                     }
                     if (btn.id === "subtract") {
-                        if (operationArray[1] !== "-") {
                             let currentOperation = screenText.textContent;
-                            let newOperation = currentOperation.slice(0, -2);
+                            let newOperation = currentOperation.slice(0, -3);
                             screenText.textContent = newOperation;
                             operationArray[1] = "-";
-                            console.log(operationArray)
-                        }
+                            console.log(operationArray);
                     }
                     if (btn.id === "multiply") {
-                        if (operationArray[1] !== "x") {
                             let currentOperation = screenText.textContent;
-                            let newOperation = currentOperation.slice(0, -2);
+                            let newOperation = currentOperation.slice(0, -3);
                             screenText.textContent = newOperation;
                             operationArray[1] = "x";
-                            console.log(operationArray)
-                        }
+                            console.log(operationArray);
                     }
                     if (btn.id === "divide") {
-                        if (operationArray[1] !== "÷") {
                             let currentOperation = screenText.textContent;
-                            let newOperation = currentOperation.slice(0, -2);
+                            let newOperation = currentOperation.slice(0, -3);
                             screenText.textContent = newOperation;
                             operationArray[1] = "÷";
-                            console.log(operationArray)
-                        }
+                            console.log(operationArray);
                     }
                 }
                 if (operationArray[2] !== "") {
