@@ -142,10 +142,16 @@ function multiply(x, y) {
 }
 
 function divide(x, y) {
-    let quotient = x / y;
-    quotient = +quotient.toFixed(4);
-    screenText.textContent = quotient;
-    return quotient;
+    if (y == 0) {
+        return "8008135"
+    }
+    else {
+        let quotient = x / y;
+        quotient = +quotient.toFixed(4);
+        screenText.textContent = quotient;
+        return quotient;
+    }
+    
 }
 
 function operate(...operationArray) {
