@@ -69,12 +69,13 @@ buttons.forEach(function(btn) {
         if (btn.id === "equals") {
             let operation = screenText.textContent;
             const operationArray = operation.split(" ");
-            operate(...operationArray);
-            let answer = operate(...operationArray);
+            const answer = Number(operate(...operationArray));
+            console.log(answer);
+
             roundAnswer = answer.toFixed(3);
             fixedAnswer = parseFloat(roundAnswer);
             screenText.textContent = fixedAnswer;
-            console.log(fixedAnswer)
+            console.log(fixedAnswer);
         }
     });
 });
@@ -82,42 +83,44 @@ buttons.forEach(function(btn) {
 function add(x, y) {
     const firstNum = Number(x);
     const secondNum = Number(y);
-    sum = firstNum + secondNum;
+    let sum = firstNum + secondNum;
     screenText.textContent = sum;
     console.log(sum);
+    return sum;
 }
 
 function subtract(x, y) {
-    subtraction = x - y;
+    let subtraction = x - y;
     screenText.textContent = subtraction;
     console.log(subtraction);
+    return subtraction;
 }
 
 function multiply(x, y) {
-    product = x * y;
+    let product = x * y;
     screenText.textContent = product;
     console.log(product);
+    return product;
 }
 
 function divide(x, y) {
-    quotient = x / y;
-    roundQuotient = quotient.toFixed(3);
-    fixedQuotient = parseFloat(roundQuotient);
-    screenText.textContent = fixedQuotient;
-    console.log(fixedQuotient)
+    let quotient = x / y;
+    screenText.textContent = quotient;
+    console.log(quotient);
+    return quotient;
 }
 
 function operate(...operationArray) {
     if (operationArray[1] == "+") {
-        add(operationArray[0], operationArray[2])
+        return add(operationArray[0], operationArray[2]);
     }
     if (operationArray[1] == "-") {
-        subtract(operationArray[0], operationArray[2])
+        return subtract(operationArray[0], operationArray[2]);
     }
     if (operationArray[1] == "x") {
-        multiply(operationArray[0], operationArray[2])
+        return multiply(operationArray[0], operationArray[2]);
     }
     if (operationArray[1] == "÷") {
-        divide(operationArray[0], operationArray[2])
+        return divide(operationArray[0], operationArray[2]);
     }
 }
