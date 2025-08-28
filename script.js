@@ -3,14 +3,25 @@ const screenText = document.createElement("div");
 screenText.id = "screenText";
 screenText.textContent = "";
 screen.appendChild(screenText);
-let clickCount = 0;
+let decimalAppended = false;
+let operatorClickCount = 0;
+let integerClickCount = 0;
+const buttonsToToggle = document.querySelectorAll("button.integer");
 
-//not allow decimal to be typed more than once
-let contentAppended = false;
 
 const buttons = document.querySelectorAll("button");
 buttons.forEach(function(btn) {
     btn.addEventListener('click', function() {
+        if (btn.classList.contains("integer")) {
+            if (decimalAppended === true) {
+                integerClickCount++;
+                if (integerClickCount === 4) {
+                    buttonsToToggle.forEach(button => {
+                        button.disabled = true;
+                    });
+                }
+            }
+        }
         if (btn.classList.contains("number")) {
             if (btn.id === "one") {
                 screenText.textContent += "1";
@@ -43,20 +54,24 @@ buttons.forEach(function(btn) {
                 screenText.textContent += "0";
             }
             if (btn.id === "decimal") {
-                if (!contentAppended) {
+                if (!decimalAppended) {
                     screenText.textContent += ".";
-                    contentAppended = true;
+                    decimalAppended = true;
+                    integerClickCount = 0;
                 }
             }
         }
         if (btn.classList.contains("operator") && btn.id !== "equals") {
-            clickCount++;
-            contentAppended = false;
-            if (clickCount === 2) {
+            operatorClickCount++;
+            decimalAppended = false;
+            buttonsToToggle.forEach(button => {
+                button.disabled = false;
+            });
+            if (operatorClickCount === 2) {
                 let operation = screenText.textContent;
                 const operationArray = operation.split(" ");
                 operate(...operationArray);
-                clickCount = 1;
+                operatorClickCount = 1;
             }
             if (btn.id === "add") {
                 screenText.textContent += " + ";
@@ -73,6 +88,10 @@ buttons.forEach(function(btn) {
         }
         if (btn.id === "allclear") {
             screenText.textContent = "";
+            decimalAppended = false;
+            buttonsToToggle.forEach(button => {
+                button.disabled = false;
+            });
         }
         
         if (btn.id === "equals") {
@@ -83,6 +102,11 @@ buttons.forEach(function(btn) {
             roundAnswer = answer.toFixed(4);
             fixedAnswer = parseFloat(roundAnswer);
             screenText.textContent = fixedAnswer;
+
+            decimalAppended = false;
+            buttonsToToggle.forEach(button => {
+                button.disabled = false;
+            });
         }
     });
 });
