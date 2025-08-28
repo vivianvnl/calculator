@@ -151,7 +151,7 @@ buttons.forEach(function(btn) {
             screenText.textContent = answer;
             equalsButtonClicked = true;
         } 
-        if (btn.id === "equals" && operationArray.length === 3) {
+        if (btn.id === "equals" && operationArray.length === 3 && operationArray[2] !== "") {
             const answer = Number(operate(...operationArray));
 
             roundAnswer = answer.toFixed(4);
