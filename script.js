@@ -83,6 +83,8 @@ buttons.forEach(function(btn) {
             screenText.textContent = undefined;
         } */
         if (btn.id === "equals" && operationArray[2] !== "") {
+            let operation = screenText.textContent;
+            const operationArray = operation.split(" ");
             operate(...operationArray);
         }
     });
