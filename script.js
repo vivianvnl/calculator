@@ -13,6 +13,9 @@ let equalsButtonClicked = false;
 const buttons = document.querySelectorAll("button");
 buttons.forEach(function(btn) {
     btn.addEventListener('click', function() {
+        let operation = screenText.textContent;
+        const operationArray = operation.split(" ");
+        console.log(operationArray);
         if (btn.classList.contains("integer")) {
             if (equalsButtonClicked === true) {
                 screenText.textContent = "";
@@ -72,10 +75,9 @@ buttons.forEach(function(btn) {
             buttonsToToggle.forEach(button => {
                 button.disabled = false;
             });
+
             if (operatorClickCount === 2) {
-                let operation = screenText.textContent;
-                const operationArray = operation.split(" ");
-                console.log(operationArray)
+                
                 if (operationArray[2] === "") {
                     //fix multiple operators being clicked
                     //NaN rn with pop and slice
@@ -143,15 +145,13 @@ buttons.forEach(function(btn) {
                 button.disabled = false;
             });
         }
-        /* let operation = screenText.textContent;
-        const operationArray = operation.split(" ");
-        
-        if (btn.id === "equals" && operationArray[2] === '') {
-            screenText.textContent = undefined;
-        } */
-        if (btn.id === "equals") {
-            let operation = screenText.textContent;
-            const operationArray = operation.split(" ");
+
+        if (btn.id === "equals" && operationArray.length <= 2) {
+            const answer = screenText.textContent;
+            screenText.textContent = answer;
+            equalsButtonClicked = true;
+        } 
+        if (btn.id === "equals" && operationArray.length === 3) {
             const answer = Number(operate(...operationArray));
 
             roundAnswer = answer.toFixed(4);
