@@ -55,23 +55,8 @@ buttons.forEach(function(btn) {
             if (clickCount === 2) {
                 let operation = screenText.textContent;
                 const operationArray = operation.split(" ");
-                
-                if (btn.id === "add") {
-                    screenText.textContent += " + ";
-                }
-                if (btn.id === "subtract") {
-                    screenText.textContent += " - ";
-                }
-                if (btn.id === "multiply") {
-                    screenText.textContent += " x ";
-                }
-                if (btn.id === "divide") {
-                    screenText.textContent += " ÷ ";
-                }
-
-                console.log(operate(...operationArray));
+                operate(...operationArray);
                 clickCount = 1;
-                return operate(...operationArray);
             }
             if (btn.id === "add") {
                 screenText.textContent += " + ";
@@ -95,7 +80,7 @@ buttons.forEach(function(btn) {
             const operationArray = operation.split(" ");
             const answer = Number(operate(...operationArray));
 
-            roundAnswer = answer.toFixed(3);
+            roundAnswer = answer.toFixed(4);
             fixedAnswer = parseFloat(roundAnswer);
             screenText.textContent = fixedAnswer;
         }
@@ -106,29 +91,29 @@ function add(x, y) {
     const firstNum = Number(x);
     const secondNum = Number(y);
     let sum = firstNum + secondNum;
+    sum = +sum.toFixed(4);
     screenText.textContent = sum;
-    console.log(sum);
     return sum;
 }
 
 function subtract(x, y) {
     let subtraction = x - y;
+    subtraction = +subtraction.toFixed(4);
     screenText.textContent = subtraction;
-    console.log(subtraction);
     return subtraction;
 }
 
 function multiply(x, y) {
     let product = x * y;
+    product = +product.toFixed(4);
     screenText.textContent = product;
-    console.log(product);
     return product;
 }
 
 function divide(x, y) {
     let quotient = x / y;
+    quotient = +quotient.toFixed(4);
     screenText.textContent = quotient;
-    console.log(quotient);
     return quotient;
 }
 
