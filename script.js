@@ -7,12 +7,17 @@ let decimalAppended = false;
 let operatorClickCount = 0;
 let integerClickCount = 0;
 const buttonsToToggle = document.querySelectorAll("button.integer");
+let equalsButtonClicked = false;
 
 
 const buttons = document.querySelectorAll("button");
 buttons.forEach(function(btn) {
     btn.addEventListener('click', function() {
         if (btn.classList.contains("integer")) {
+            if (equalsButtonClicked === true) {
+                screenText.textContent = "";
+                equalsButtonClicked = false;
+            }
             if (decimalAppended === true) {
                 integerClickCount++;
                 if (integerClickCount === 4) {
@@ -106,6 +111,8 @@ buttons.forEach(function(btn) {
             decimalAppended = false;
             buttonsToToggle.forEach(button => {
                 button.disabled = false;
+
+            equalsButtonClicked = true;
             });
         }
     });
