@@ -3,8 +3,11 @@ const screenText = document.createElement("div");
 screenText.id = "screenText";
 screenText.textContent = "";
 screen.appendChild(screenText);
+let clickCount = 0;
 
 //not allow decimal to be typed more than once
+//need to fix to allow two decimal numbers to be used in a single operation
+//+ use decimal again after an operation has completed (mostly resolved w comment code below)
 let contentAppended = false;
 
 const buttons = document.querySelectorAll("button");
@@ -49,6 +52,14 @@ buttons.forEach(function(btn) {
             }
         }
         if (btn.classList.contains("operator")) {
+            clickCount++;
+            if (clickCount === 2) {
+                let operation = screenText.textContent;
+                const operationArray = operation.split(" ");
+                operate(...operationArray);
+
+                clickCount = 1;
+            }
             if (btn.id === "add") {
                 screenText.textContent += " + ";
             }
@@ -65,9 +76,13 @@ buttons.forEach(function(btn) {
         if (btn.id === "allclear") {
             screenText.textContent = "";
         }
-        if (btn.id === "equals") {
-            let operation = screenText.textContent;
-            const operationArray = operation.split(" ");
+        let operation = screenText.textContent;
+        const operationArray = operation.split(" ");
+        /*
+        if (btn.id === "equals" && operationArray[2] === '') {
+            screenText.textContent = undefined;
+        } */
+        if (btn.id === "equals" && operationArray[2] !== "") {
             operate(...operationArray);
         }
     });
@@ -76,29 +91,30 @@ buttons.forEach(function(btn) {
 function add(x, y) {
     const firstNum = Number(x);
     const secondNum = Number(y);
-    sum = firstNum + secondNum;
+    let sum = firstNum + secondNum;
     screenText.textContent = sum;
-    console.log(sum);
 }
 
 function subtract(x, y) {
-    subtraction = x - y;
+    let subtraction = x - y;
     screenText.textContent = subtraction;
-    console.log(subtraction);
 }
 
 function multiply(x, y) {
-    product = x * y;
+    let product = x * y;
     screenText.textContent = product;
-    console.log(product);
 }
 
 function divide(x, y) {
-    quotient = x / y;
-    roundQuotient = quotient.toFixed(3);
-    fixedQuotient = parseFloat(roundQuotient);
-    screenText.textContent = fixedQuotient;
-    console.log(fixedQuotient)
+    if (y == 0) {
+        screenText.textContent = "error :0"
+    }
+    else {
+        let quotient = x / y;
+        roundQuotient = quotient.toFixed(3);
+        fixedQuotient = parseFloat(roundQuotient);
+        screenText.textContent = fixedQuotient;
+    }
 }
 
 function operate(...operationArray) {
@@ -114,4 +130,5 @@ function operate(...operationArray) {
     if (operationArray[1] == "÷") {
         divide(operationArray[0], operationArray[2])
     }
+    //contentAppended = false;
 }
