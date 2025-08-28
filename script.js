@@ -5,9 +5,6 @@ screenText.textContent = "";
 screen.appendChild(screenText);
 let clickCount = 0;
 
-//not allow decimal to be typed more than once
-//need to fix to allow two decimal numbers to be used in a single operation
-//+ use decimal again after an operation has completed (mostly resolved w comment code below)
 let contentAppended = false;
 
 const buttons = document.querySelectorAll("button");
@@ -132,5 +129,4 @@ function operate(...operationArray) {
     if (operationArray[1] == "÷") {
         divide(operationArray[0], operationArray[2])
     }
-    //contentAppended = false;
 }
