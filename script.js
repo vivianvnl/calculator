@@ -65,10 +65,16 @@ buttons.forEach(function(btn) {
         if (btn.id === "allclear") {
             screenText.textContent = "";
         }
+        //FIX UNDEFINED ANSWER ISSUE
         if (btn.id === "equals") {
             let operation = screenText.textContent;
             const operationArray = operation.split(" ");
             operate(...operationArray);
+            let answer = operate(...operationArray);
+            roundAnswer = answer.toFixed(3);
+            fixedAnswer = parseFloat(roundAnswer);
+            screenText.textContent = fixedAnswer;
+            console.log(fixedAnswer)
         }
     });
 });
