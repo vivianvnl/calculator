@@ -3,6 +3,7 @@ const screenText = document.createElement("div");
 screenText.id = "screenText";
 screenText.textContent = "";
 screen.appendChild(screenText);
+let clickCount = 0;
 
 //not allow decimal to be typed more than once
 let contentAppended = false;
@@ -48,7 +49,30 @@ buttons.forEach(function(btn) {
                 }
             }
         }
-        if (btn.classList.contains("operator")) {
+        if (btn.classList.contains("operator") && btn.id !== "equals") {
+            clickCount++;
+            contentAppended = false;
+            if (clickCount === 2) {
+                let operation = screenText.textContent;
+                const operationArray = operation.split(" ");
+                
+                if (btn.id === "add") {
+                    screenText.textContent += " + ";
+                }
+                if (btn.id === "subtract") {
+                    screenText.textContent += " - ";
+                }
+                if (btn.id === "multiply") {
+                    screenText.textContent += " x ";
+                }
+                if (btn.id === "divide") {
+                    screenText.textContent += " ÷ ";
+                }
+
+                console.log(operate(...operationArray));
+                clickCount = 1;
+                return operate(...operationArray);
+            }
             if (btn.id === "add") {
                 screenText.textContent += " + ";
             }
@@ -65,17 +89,15 @@ buttons.forEach(function(btn) {
         if (btn.id === "allclear") {
             screenText.textContent = "";
         }
-        //FIX UNDEFINED ANSWER ISSUE
+        
         if (btn.id === "equals") {
             let operation = screenText.textContent;
             const operationArray = operation.split(" ");
             const answer = Number(operate(...operationArray));
-            console.log(answer);
 
             roundAnswer = answer.toFixed(3);
             fixedAnswer = parseFloat(roundAnswer);
             screenText.textContent = fixedAnswer;
-            console.log(fixedAnswer);
         }
     });
 });
